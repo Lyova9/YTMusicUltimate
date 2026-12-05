@@ -26,7 +26,7 @@ static BOOL YTMU(NSString *key) {
 // Calling the old selector raises "unrecognized selector" and aborts the app, so probe first.
 static YTPlayerResponse *YTMUPlayerResponse(YTPlayerViewController *playerVC) {
     if ([playerVC respondsToSelector:@selector(contentPlayerResponse)]) return playerVC.contentPlayerResponse;
-    if ([playerVC respondsToSelector:@selector(playerResponse)]) return YTMUPlayerResponse(playerVC);
+    if ([playerVC respondsToSelector:@selector(playerResponse)]) return playerVC.playerResponse;
     return nil;
 }
 
